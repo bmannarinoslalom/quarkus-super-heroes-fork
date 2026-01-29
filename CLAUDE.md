@@ -50,6 +50,7 @@ Run `/mcp` in Claude Code to verify your MCP servers are connected:
 - `atlassian-jira` - For JIRA tickets and Confluence pages
 - `slack` - For Slack notifications (optional)
 - `mermaid` - For generating architecture diagrams
+- `playwright` - For browser-based UI testing (optional)
 
 ## Available Skills
 
@@ -179,6 +180,29 @@ Verifies the build passes before creating a PR:
 /check-build rest-heroes  # Verify specific module
 /check-build --skip-tests # Compile only
 ```
+
+### `/test-ui [FEATURE]`
+
+Performs visual and interactive testing of the UI using Playwright MCP:
+1. Navigates to the app at `http://localhost:3000`
+2. Takes screenshots for visual verification
+3. Interacts with UI elements (clicks buttons, switches tabs)
+4. Verifies content and behavior
+5. Reports results with pass/fail status
+
+**Arguments:**
+- Empty: Run the full smoke test suite (page load, buttons, fight, history)
+- Feature name: `fight`, `hero`, `history`, `tabs`, `cards`
+- Custom scenario: `click FIGHT and verify winner`
+
+**Examples:**
+```
+/test-ui                    # Full smoke test suite
+/test-ui fight history      # Test fight history table
+/test-ui hero               # Test hero refresh button
+```
+
+**Note:** Requires the UI dev server running (`npm start`) and Playwright MCP connected.
 
 ### `/sync-docs [SCOPE]`
 
